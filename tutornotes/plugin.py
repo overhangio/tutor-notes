@@ -49,7 +49,12 @@ for service in ["mysql", "notes"]:
 
 # Create the notes user and OAuth2 application in the LMS
 tutor_hooks.Filters.OPENEDX_SERVICE_USERS.add_item(
-    {"username": "notes", "staff": True, "superuser": True}
+    {
+        "username": "notes",
+        "staff": True,
+        "superuser": True,
+        "unusable_password": True,
+    }
 )
 tutor_hooks.Filters.OPENEDX_OAUTH2_APPLICATIONS.add_item(
     {
